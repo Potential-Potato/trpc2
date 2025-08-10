@@ -1,15 +1,15 @@
 import { procedure, router } from "../trpc.server";
 import {
+  createTodoSchema,
+  updateTodoSchema,
+  deleteTodoSchema,
+} from "../schemas/todo";
+import {
   getAllTodos,
   createTodo,
   updateTodo,
   deleteTodo,
 } from "../services/todo";
-import {
-  createTodoSchema,
-  updateTodoSchema,
-  deleteTodoSchema,
-} from "../schemas/todo";
 
 export const todoRouter = router({
   getAllTodo: procedure.query(getAllTodos),
