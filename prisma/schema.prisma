@@ -14,9 +14,30 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  hashedPassword String
+  username       String
+  sessions       Session[]
+  todos          Todo[]
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expiresIn    DateTime
+
+  user User @relation(fields: [userId], references: [id]) // points to userId
+}
+
 model Todo {
   id      Int     @id @default(autoincrement())
   title   String
   content String?
   status  Boolean @default(false)
+  userId  String
+
+  user User @relation(fields: [userId], references: [id]) // points to userId
 }
